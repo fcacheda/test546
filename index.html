@@ -33,7 +33,7 @@
   const d = await r.json();
 
   const media = (d.media_type === "image")
-    ? `<img src="${d.url}" style="max-width:100%;border-radius:12px;">`
+    ? `<img src="${d.hdurl}" style="max-width:100%;border-radius:12px;">`
     : `<a href="${d.url}" target="_blank" rel="noopener">Ver vídeo</a>`;
 
   document.getElementById("apod").innerHTML = `
