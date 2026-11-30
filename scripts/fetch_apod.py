@@ -3,7 +3,7 @@ import json
 from datetime import datetime, timezone
 import os
 
-BASE_URL = "https://api.nasa.gov/planetary/apod"
+BASE_URL = "https://science.nasa.gov/wp-json/wp/v2/apod-basic"
 
 # La API key se obtiene del entorno (GitHub Actions) o se puede usar DEMO_KEY en local
 NASA_API_KEY = os.environ.get("NASA_API_KEY", "DEMO_KEY")
@@ -17,7 +17,7 @@ response = requests.get(BASE_URL, params=params, timeout=15)
 # Lanza excepción si la respuesta HTTP no es 2xx
 response.raise_for_status()
 
-data = response.json()
+data = response.json()[0]
 
 out = {
     "api": "NASA APOD",
