@@ -37,4 +37,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add assets/weather.json
           git commit -m "Update weather information"
+          git pull --rebase origin main
           git push
