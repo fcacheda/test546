@@ -24,27 +24,31 @@
   })();
   </script>
 
-  <p>Aquí va una foto de la NASA</p>
-  <div id="apod">Cargando…</div>
+<p>Aquí va la información meteorológica</p>
+<div id="weather">Cargando…</div>
 
 <script>
 (async () => {
-  const r = await fetch("./assets/apod.json", { cache: "no-store" });
+  const r = await fetch("./assets/weather.json", { cache: "no-store" });
   const d = await r.json();
 
-  const media = (d.media_type === "image")
-    ? `<img src="${d.hdurl}" style="width:600px;max-width:100%;height:auto;border-radius:12px;">`
-    : `<a href="${d.url}" target="_blank" rel="noopener">Ver vídeo</a>`;
+  document.getElementById("weather").innerHTML = `
+    <h2>${d.city}, ${d.country}</h2>
 
-  document.getElementById("apod").innerHTML = `
-    <h2>${d.title ?? ""}</h2>
-    ${media}
-    <p>${d.explanation ?? ""}</p>
-    <small>${d.date ?? ""}</small>
+    <img src="${d.icon}" alt="${d.condition}">
+
+    <p>Temperatura: ${d.temperature} °C</p>
+    <p>Sensación térmica: ${d.feelslike} °C</p>
+    <p>Humedad relativa: ${d.humidity} %</p>
+    <p>Condiciones meteorológicas: ${d.condition}</p>
+    <p>Velocidad del viento: ${d.wind_speed} km/h</p>
+
+    <small>Última actualización: ${d.last_updated}</small>
+
+    <p>Fuente: <a href="https://www.weatherapi.com/">WeatherAPI</a></p>
   `;
 })();
 </script>
-
 
 </body>
 </html>
